@@ -30,6 +30,8 @@ def list_files():
     files = os.listdir(UPLOAD_FOLDER)
     links = ''.join(f'<li><a href="/uploads/{f}">{f}</a></li>' for f in files)
     return f"<h2>Danh sách file đã upload:</h2><ul>{links}</ul>"
-
+@app.route('/')
+def home():
+    return render_template('index.html')
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=10000)
